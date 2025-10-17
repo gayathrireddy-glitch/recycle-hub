@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecycleHub - Login</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #a8e063, #56ab2f);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: rgba(46, 125, 50, 0.9);
+      color: white;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #2e7d32;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #1b5e20;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+      width: 320px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: popIn 1s ease;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #2e7d32;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: #2e7d32;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #1b5e20;
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .extra-links a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: rgba(46, 125, 50, 0.9);
+      color: white;
+      font-size: 14px;
+      box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Floating recycle icons */
+    .leaf {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background-image: url('https://cdn-icons-png.flaticon.com/512/765/765539.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      animation: float 12s infinite linear;
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-100vh) rotate(360deg); }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>RecycleHub</h1>
+    <p>Welcome back! Please login</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="signup.html">Sign Up</a>
+  </nav>
+
+  <!-- Floating recycle icons -->
+  <div class="leaf" style="left: 10%; animation-duration: 12s;"></div>
+  <div class="leaf" style="left: 30%; animation-duration: 9s;"></div>
+  <div class="leaf" style="left: 50%; animation-duration: 14s;"></div>
+  <div class="leaf" style="left: 70%; animation-duration: 11s;"></div>
+  <div class="leaf" style="left: 90%; animation-duration: 13s;"></div>
+
+  <div class="container">
+    <div class="login-box">
+      <h2>♻ RecycleHub Login</h2>
+      <form id="loginForm">
+        <input type="text" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <div class="extra-links">
+        <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 RecycleHub | Mini Project</p>
+  </footer>
+
+ <script>
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let storedUser = localStorage.getItem(email);
+    if (!storedUser) {
+      alert("User not found! Please sign up first.");
+    } else {
+      let parsedUser = JSON.parse(storedUser);
+      if (parsedUser.password === password) {
+        alert("Login successful! Welcome " + parsedUser.name);
+        localStorage.setItem("loggedInUser", email);  // ✅ store login session
+        window.location.href = "waste.html";          // ✅ redirect to waste page
+      } else {
+        alert("Incorrect password! Try again.");
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
